@@ -1,0 +1,82 @@
+```mermaid
+flowchart LR
+  classDef actor fill:#fff,stroke:#111,stroke-width:2px,font-weight:bold
+  classDef usecase fill:#eef7ff,stroke:#1a73e8,stroke-width:1px,rx:6px,ry:6px
+
+  Admin((Quản trị)):::actor
+  Staff((Nhân viên CSKH)):::actor
+  Vendor((Chủ cửa hàng)):::actor
+  Customer((Khách hàng)):::actor
+  Guest((Khách xem)):::actor
+
+  subgraph System["Đặt Đồ Ăn Backend"]
+    direction TB
+    UA1[Quản lý người dùng]:::usecase
+    UA2[Xem báo cáo doanh thu]:::usecase
+    UA3[Quản lý vendor & nhà hàng]:::usecase
+    UA4[Quản lý khuyến mãi]:::usecase
+
+    US1[Xác thực tài khoản]:::usecase
+    US2[Hỗ trợ đơn hàng]:::usecase
+    US3[Cập nhật menu giúp vendor]:::usecase
+
+    UV1[Tự đăng ký vendor]:::usecase
+    UV2[Quản lý cửa hàng]:::usecase
+    UV3[Quản lý món ăn]:::usecase
+    UV4[Duyệt & cập nhật đơn]:::usecase
+    UV5[Bật/tắt nhận đơn]:::usecase
+    UV6[Ước tính thời gian giao]:::usecase
+
+    UC1[Đăng ký / Đăng nhập]:::usecase
+    UC2[Duyệt nhà hàng]:::usecase
+    UC3[Tìm kiếm món ăn]:::usecase
+    UC4[Xem chi tiết & đánh giá]:::usecase
+    UC5[Quản lý giỏ hàng]:::usecase
+    UC6[Đặt hàng & thanh toán]:::usecase
+    UC7[Theo dõi trạng thái đơn]:::usecase
+    UC8[Xác nhận nhận hàng]:::usecase
+    UC9[Đánh giá nhà hàng / món]:::usecase
+
+    UG1[Xem danh sách nổi bật]:::usecase
+    UG2[Xem menu minh hoạ]:::usecase
+  end
+
+  Admin --> UA1
+  Admin --> UA2
+  Admin --> UA3
+  Admin --> UA4
+
+  Staff --> US1
+  Staff --> US2
+  Staff --> US3
+  US3 -. include .-> UV3
+
+  Vendor --> UV1
+  Vendor --> UV2
+  Vendor --> UV3
+  Vendor --> UV4
+  Vendor --> UV5
+  Vendor --> UV6
+  UV4 -. include .-> UV6
+
+  Customer --> UC1
+  Customer --> UC2
+  Customer --> UC3
+  Customer --> UC4
+  Customer --> UC5
+  Customer --> UC6
+  Customer --> UC7
+  Customer --> UC8
+  Customer --> UC9
+  UC7 -. extend .-> UC8
+  UC8 -. extend .-> UC9
+
+  Guest --> UG1
+  Guest --> UG2
+  UG2 -. extend .-> UC4
+
+  note right of UV6
+    Vendor nhập min/max phút để khách xem khi đơn đang chờ xác nhận
+  end
+```
+
